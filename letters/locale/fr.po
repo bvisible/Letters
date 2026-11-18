@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Letters VERSION\n"
 "Report-Msgid-Bugs-To: palkan@frappe.io\n"
-"POT-Creation-Date: 2026-11-10 03:17+0000\n"
+"POT-Creation-Date: 2026-11-18 03:18+0000\n"
 "PO-Revision-Date: 2026-07-10 18:13+0034\n"
 "Last-Translator: palkan@frappe.io\n"
 "Language: fr\n"
@@ -33,7 +33,7 @@ msgstr "Un modèle nommé {0} existe déjà"
 msgid "Active"
 msgstr "Actif"
 
-#: letters/letters/doctype/letter/_sending.py:249
+#: letters/letters/doctype/letter/_sending.py:257
 msgid "All selected recipients have unsubscribed from this letter."
 msgstr "Tous les destinataires sélectionnés se sont désabonnés de cette lettre."
 
@@ -49,7 +49,7 @@ msgstr "Données de blocs qui initialisent la lettre lorsque ce modèle est sél
 msgid "Blocks JSON"
 msgstr "JSON des blocs"
 
-#. Label of a Long Text field in DocType 'Email Send'
+#. Label of a Code field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:84
 msgid "Blocks JSON (snapshot)"
 msgstr "JSON des blocs (instantané)"
@@ -176,6 +176,11 @@ msgstr "Les modèles inactifs sont masqués dans le sélecteur"
 msgid "Include Unsubscribe Link"
 msgstr "Inclure le lien de désabonnement"
 
+#. Option for the 'Status' (Select) field in DocType 'Email Send Recipient'
+#: letters/letters/doctype/email_send_recipient/email_send_recipient.json:21
+msgid "Invalid"
+msgstr ""
+
 #: letters/letters/api/unsubscribe.py:69
 msgid "Invalid email address."
 msgstr "Adresse e-mail invalide."
@@ -255,15 +260,15 @@ msgstr "Nouvelle lettre"
 msgid "No blocks provided."
 msgstr "Aucun bloc fourni."
 
-#: letters/letters/api/recipients.py:169
+#: letters/letters/api/recipients.py:171
 msgid "No recipients found across all selected audience sources."
 msgstr "Aucun destinataire trouvé parmi les sources d'audience sélectionnées."
 
-#: letters/letters/doctype/letter/_sending.py:241
+#: letters/letters/doctype/letter/_sending.py:249
 msgid "No recipients provided."
 msgstr "Aucun destinataire fourni."
 
-#: letters/letters/doctype/letter/_sending.py:233
+#: letters/letters/doctype/letter/_sending.py:241
 msgid "No records match the selected filters."
 msgstr "Aucun enregistrement ne correspond aux filtres sélectionnés."
 
@@ -275,8 +280,8 @@ msgstr "Aucun envoi trouvé pour cette lettre."
 msgid "No valid email addresses found in this source."
 msgstr "Aucune adresse e-mail valide trouvée dans cette source."
 
-#: letters/letters/api/recipients.py:173
-#: letters/letters/doctype/letter/_sending.py:253
+#: letters/letters/api/recipients.py:175
+#: letters/letters/doctype/letter/_sending.py:261
 msgid "No valid email addresses to send to."
 msgstr "Aucune adresse e-mail valide à qui envoyer."
 
@@ -447,12 +452,12 @@ msgstr "Gestionnaire Système"
 msgid "Templates"
 msgstr "Modèles"
 
-#: letters/letters/doctype/letter/_sending.py:219
+#: letters/letters/doctype/letter/_sending.py:227
 msgid "The selected Email Group has no active subscribers."
 msgstr "Le groupe d'e-mails sélectionné n'a aucun abonné actif."
 
-#: letters/letters/api/recipients.py:177
-#: letters/letters/doctype/letter/_sending.py:257
+#: letters/letters/api/recipients.py:179
+#: letters/letters/doctype/letter/_sending.py:265
 #, python-brace-format
 msgid "This audience has more than {0} recipients, which is above the per-letter limit. Narrow your filters or split the send."
 msgstr "Cette audience compte plus de {0} destinataires, ce qui dépasse la limite par lettre. Affinez vos filtres ou scindez l'envoi."
@@ -482,7 +487,7 @@ msgstr "Cette lettre n'est pas dans un état permettant la reprise."
 msgid "This link is invalid or has expired."
 msgstr "Ce lien est invalide ou a expiré."
 
-#: letters/letters/api/sending.py:190
+#: letters/letters/api/sending.py:197
 msgid "This send has no missing recipients — it may just be slow. Check back shortly."
 msgstr "Cet envoi n'a aucun destinataire manquant — il est peut-être simplement lent. Revenez vérifier sous peu."
 
@@ -507,11 +512,11 @@ msgstr "Titre"
 msgid "Total Recipients"
 msgstr "Total des destinataires"
 
-#: letters/letters/api/sending.py:448
-msgid "Unsubscribe"
-msgstr "Se désabonner"
+#: letters/letters/api/sending.py:509
+msgid "Unsubscribe here"
+msgstr "Se désabonner ici"
 
-#: letters/letters/doctype/letter/_sending.py:227
+#: letters/letters/doctype/letter/_sending.py:235
 msgid "doctype_config must include doctype and email_field."
 msgstr "doctype_config doit inclure doctype et email_field."
 
@@ -525,3 +530,7 @@ msgstr "{0} n'est pas une adresse e-mail valide."
 msgid "{0} letter(s) duplicated."
 msgstr "{0} lettre(s) dupliquée(s)."
 
+
+#: letters/letters/api/sending.py:448
+msgid "Unsubscribe"
+msgstr "Se désabonner"
