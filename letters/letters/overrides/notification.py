@@ -34,7 +34,10 @@ class LettersNotification(Notification):
                 frappe.ValidationError,
             )
 
-    def send_an_email(self, doc, context):
+    # //// Neoffice — Frappe 16 also hands over the subject and the message of the notification's e-mail template
+    # //// (`template_content`): without it here, no notification of the site was sent by e-mail. A Letter takes its place, as it
+    # //// takes the message's; Frappe 15 hands over nothing.
+    def send_an_email(self, doc, context, *template_content):
         if getattr(self, "letter_message_type", None) == "Letter Builder" and getattr(self, "letter", None):
             original_message = self.message
             try:
@@ -43,7 +46,7 @@ class LettersNotification(Notification):
             finally:
                 self.message = original_message
         else:
-            super().send_an_email(doc, context)
+            super().send_an_email(doc, context, *template_content)  # //// Neoffice — Frappe 16 hands the template too
 
     def _compile_letter(self) -> str:
         """Compile the linked Letter's blocks into the HTML `send_an_email` sends.
