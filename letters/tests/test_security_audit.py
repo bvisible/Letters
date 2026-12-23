@@ -174,6 +174,26 @@ class LettersSecurityAudit(FrappeTestCase):
         # The sampled document was never written by the author's template.
         self.assertEqual(before, frappe.db.get_value("Letter", host, "modified"))
 
+    def test_a_letter_sent_by_a_notification_reads_no_document_from_its_template(self):
+        # The same rule on the real send: a marketing account may change the letter after its notification was enabled.
+        # Frappe 16 hands the template the whole of its safe `frappe`, where Frappe 15 gave its utils alone.
+        from unittest.mock import patch
+
+        from frappe.email.doctype.notification.notification import get_context
+        host = self._letter()
+        notification = frappe.get_doc("Notification", self._link_notification(host, document_type="Letter"))
+        doc = frappe.get_doc("Letter", host)
+        given = {}
+        send = "frappe.email.doctype.notification.notification.Notification.send_an_email"
+        with patch(send, lambda _self, _doc, context, *_template: given.update(context)):
+            notification.send_an_email(doc, get_context(doc))
+        self.assertFalse(hasattr(given["frappe"], "get_doc"))
+        self.assertFalse(hasattr(given["frappe"], "db"))
+        self.assertIs(given["doc"], doc)
+        # what a letter formats its amounts and dates with still works
+        rendered = frappe.render_template("{{ frappe.utils.flt('2.5') }}", given, restrict_globals=True)
+        self.assertEqual(rendered, "2.5")
+
     def test_preview_sample_uses_permission_respecting_query(self):
         # The sample is chosen with a permission-respecting query (frappe.get_list applies
         # permission_query_conditions, User Permissions and if_owner), never the old

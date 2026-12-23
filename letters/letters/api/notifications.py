@@ -314,6 +314,8 @@ def resolve_merge_tags_for_preview(html: str, letter_name: str | None) -> str:
 
     from frappe.email.doctype.notification.notification import get_context
 
+    from letters.letters.overrides.notification import with_utils_only  # //// Neoffice — see its use below
+
     notif = frappe.get_doc("Notification", notif_name)
     doc = frappe.get_cached_doc(document_type, sample_name)
     # //// Neoffice — security audit (neoffice-maintenance#2296): render the author-controlled Letter
@@ -323,7 +325,7 @@ def resolve_merge_tags_for_preview(html: str, letter_name: str | None) -> str:
     # //// password) replaces it, so {{ doc.save() }} / {{ doc.add_roles(...) }} /
     # //// {{ doc.get_password(...) }} can no longer escalate a role or read a secret, while
     # //// {{ doc.<field> }} still resolves against the snapshot.
-    context = get_context(doc)
+    context = with_utils_only(get_context(doc))  # //// Neoffice — as the send does, on Frappe 16 too
     context["doc"] = doc.as_dict()
     context.update({"alert": notif.as_dict(), "comments": None})
     # //// Neoffice — security audit (neoffice-maintenance#2296): restrict_globals=True, as the send does.

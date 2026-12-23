@@ -1,7 +1,17 @@
 from __future__ import annotations
 
+from types import SimpleNamespace  # //// Neoffice — for with_utils_only
+
 import frappe
 from frappe.email.doctype.notification.notification import Notification
+
+
+def with_utils_only(context: dict) -> dict:
+    """The context of a notification, where `frappe` holds the formatting helpers and nothing that reads a document."""
+    # //// Neoffice — added: Frappe 15 gives a notification's template `frappe.utils` and nothing else. Frappe 16 gives it the
+    # //// whole of the safe `frappe`, written for a template a System Manager wrote. A letter is written by a marketing account
+    # //// and may be changed after its notification was enabled, so both the preview and the send keep the rule of Frappe 15.
+    return {**context, "frappe": SimpleNamespace(utils=getattr(context.get("frappe"), "utils", None))}
 
 
 class LettersNotification(Notification):
@@ -42,7 +52,7 @@ class LettersNotification(Notification):
             original_message = self.message
             try:
                 self.message = self._compile_letter()
-                super().send_an_email(doc, context)
+                super().send_an_email(doc, with_utils_only(context))  # //// Neoffice — see with_utils_only
             finally:
                 self.message = original_message
         else:
