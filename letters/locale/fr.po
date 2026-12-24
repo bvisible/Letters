@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Letters VERSION\n"
 "Report-Msgid-Bugs-To: palkan@frappe.io\n"
-"POT-Creation-Date: 2026-11-18 03:18+0000\n"
+"POT-Creation-Date: 2026-12-24 10:08+0000\n"
 "PO-Revision-Date: 2026-07-10 18:13+0034\n"
 "Last-Translator: palkan@frappe.io\n"
 "Language: fr\n"
@@ -214,7 +214,7 @@ msgstr "La lettre n'a pas de contenu à envoyer."
 msgid "Letter has no subject line."
 msgstr "La lettre n'a pas d'objet."
 
-#: letters/letters/overrides/notification.py:31
+#: letters/letters/overrides/notification.py:41
 #, python-brace-format
 msgid "Letter {0} is already linked to Notification {1}. Each Letter can only be linked to one Notification."
 msgstr "La lettre {0} est déjà liée à la notification {1}. Chaque lettre ne peut être liée qu'à une seule notification."
