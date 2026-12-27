@@ -28,8 +28,18 @@ jobs:
       app: letters
       install_apps: ""
       test_args: ${{ inputs.test_args || '' }}
-      # api_mock_tests.py is a pytest-only mock suite (renamed out of test_* so the
-      # bench runner never imports it); run it here, informative + non-blocking.
-      pytest_paths: letters/tests/api_mock_tests.py
+      # api_mock_tests.py is a pytest-only mock suite (renamed out of test_* so the bench runner never imports it).
+      # The others hold classes and functions of pytest: the runner of Frappe finds none of them, and no CI played them until
+      # 27.12.2026. A new test file of that kind is added here. One path per file, so one process per file: the mock suite lays
+      # its own fake `frappe`.
+      pytest_paths: >-
+        letters/tests/api_mock_tests.py
+        letters/tests/test_block_renderers.py
+        letters/tests/test_design_tree_processor.py
+        letters/tests/test_email_compiler.py
+        letters/tests/test_fonts.py
+        letters/tests/test_snapshot_fieldtype.py
+        letters/tests/test_template_fixtures.py
+      pytest_blocking: true
     # inherit: CI_REPORT_SECRET + FLEET_READ_TOKEN (private bvisible deps)
     secrets: inherit
