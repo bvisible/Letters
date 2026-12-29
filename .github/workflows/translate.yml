@@ -13,4 +13,8 @@ jobs:
     uses: bvisible/neoffice-ci/.github/workflows/translate-po.yml@main
     with:
       app: letters
+      app_ref: version-16
+      frappe_major: "fleet-16"
+      python-version: "3.14"
+      node_version: "24"
     secrets: inherit
