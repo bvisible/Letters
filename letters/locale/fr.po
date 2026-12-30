@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Letters VERSION\n"
 "Report-Msgid-Bugs-To: palkan@frappe.io\n"
-"POT-Creation-Date: 2026-12-24 10:08+0000\n"
+"POT-Creation-Date: 2026-12-30 10:35+0000\n"
 "PO-Revision-Date: 2026-07-10 18:13+0034\n"
 "Last-Translator: palkan@frappe.io\n"
 "Language: fr\n"
@@ -28,7 +28,7 @@ msgstr "« {0} » n'est pas une adresse e-mail valide."
 msgid "A template named {0} already exists"
 msgstr "Un modèle nommé {0} existe déjà"
 
-#. Label of a Check field in DocType 'Letters Template'
+#. Label of the is_active (Check) field in DocType 'Letters Template'
 #: letters/letters/doctype/letters_template/letters_template.json:44
 msgid "Active"
 msgstr "Actif"
@@ -42,14 +42,14 @@ msgstr "Tous les destinataires sélectionnés se sont désabonnés de cette lett
 msgid "Block data that seeds the letter when this template is selected"
 msgstr "Données de blocs qui initialisent la lettre lorsque ce modèle est sélectionné"
 
-#. Label of a Code field in DocType 'Letter'
-#. Label of a Code field in DocType 'Letters Template'
+#. Label of the blocks_json (Code) field in DocType 'Letter'
+#. Label of the blocks_json (Code) field in DocType 'Letters Template'
 #: letters/letters/doctype/letter/letter.json:86
 #: letters/letters/doctype/letters_template/letters_template.json:29
 msgid "Blocks JSON"
 msgstr "JSON des blocs"
 
-#. Label of a Code field in DocType 'Email Send'
+#. Label of the snapshot_blocks (Code) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:84
 msgid "Blocks JSON (snapshot)"
 msgstr "JSON des blocs (instantané)"
@@ -58,17 +58,17 @@ msgstr "JSON des blocs (instantané)"
 msgid "Cannot rename a letter while it is actively sending."
 msgstr "Impossible de renommer une lettre pendant son envoi."
 
-#. Label of a Data field in DocType 'Letter'
+#. Label of the canvas_background (Data) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:79
 msgid "Canvas Background Color"
 msgstr "Couleur d'arrière-plan du canevas"
 
-#. Label of a Link field in DocType 'Letter'
+#. Label of the folder (Link) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:58
 msgid "Category"
 msgstr "Catégorie"
 
-#. Label of a Data field in DocType 'Letter Category'
+#. Label of the folder_name (Data) field in DocType 'Letter Category'
 #: letters/letters/doctype/letter_category/letter_category.json:16
 msgid "Category Name"
 msgstr "Nom de la catégorie"
@@ -77,7 +77,7 @@ msgstr "Nom de la catégorie"
 msgid "Choose recipients before scheduling this letter."
 msgstr "Choisissez les destinataires avant de planifier cette lettre."
 
-#. Label of a Section Break field in DocType 'Email Send'
+#. Label of the snapshot_section (Section Break) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:60
 msgid "Content Snapshot"
 msgstr "Instantané du contenu"
@@ -106,12 +106,12 @@ msgstr "Dupliquer"
 msgid "Duplicate {0} letter(s)?"
 msgstr "Dupliquer {0} lettre(s) ?"
 
-#. Label of a Data field in DocType 'Email Send Recipient'
+#. Label of the email (Data) field in DocType 'Email Send Recipient'
 #: letters/letters/doctype/email_send_recipient/email_send_recipient.json:11
 msgid "Email"
 msgstr "E-mail"
 
-#. Label of a Data field in DocType 'Email Send'
+#. Label of the email_group (Data) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:36
 msgid "Email Group"
 msgstr "Groupe d'e-mails"
@@ -130,17 +130,18 @@ msgstr "Envoi d'e-mail"
 msgid "Email Send Recipient"
 msgstr "Destinataire de l'envoi d'e-mail"
 
-#. Label of a Int field in DocType 'Letter'
+#. Label of the email_width (Int) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:72
 msgid "Email Width (px)"
 msgstr "Largeur de l'e-mail (px)"
 
-#. Label of a Int field in DocType 'Email Send'
+#. Label of the snapshot_email_width (Int) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:78
 msgid "Email Width (snapshot)"
 msgstr "Largeur de l'e-mail (instantané)"
 
-#. Label of a Small Text field in DocType 'Email Send Recipient'
+#. Label of the error_message (Small Text) field in DocType 'Email Send
+#. Recipient'
 #: letters/letters/doctype/email_send_recipient/email_send_recipient.json:29
 msgid "Error"
 msgstr "Erreur"
@@ -159,7 +160,7 @@ msgstr "Échoué"
 msgid "Failed to duplicate {0}"
 msgstr "Échec de la duplication de {0}"
 
-#. Label of a Datetime field in DocType 'Email Send Recipient'
+#. Label of the opened_on (Datetime) field in DocType 'Email Send Recipient'
 #: letters/letters/doctype/email_send_recipient/email_send_recipient.json:44
 msgid "First Opened"
 msgstr "Première ouverture"
@@ -169,8 +170,8 @@ msgstr "Première ouverture"
 msgid "Inactive templates are hidden from the picker"
 msgstr "Les modèles inactifs sont masqués dans le sélecteur"
 
-#. Label of a Check field in DocType 'Email Send'
-#. Label of a Check field in DocType 'Letter'
+#. Label of the include_unsubscribe (Check) field in DocType 'Email Send'
+#. Label of the include_unsubscribe (Check) field in DocType 'Letter'
 #: letters/letters/doctype/email_send/email_send.json:90
 #: letters/letters/doctype/letter/letter.json:102
 msgid "Include Unsubscribe Link"
@@ -191,7 +192,7 @@ msgstr "Configuration de la source invalide."
 
 # no opinion on purpose: repeating the source erases the translation another
 # app ships (neoffice-maintenance#335)
-#. Label of a Link field in DocType 'Email Send'
+#. Label of the letter (Link) field in DocType 'Email Send'
 #. Name of a DocType
 #: letters/letters/doctype/email_send/email_send.json:13
 #: letters/letters/doctype/letter/letter.json:2
@@ -290,7 +291,7 @@ msgctxt "Action"
 msgid "Open"
 msgstr "Ouvrir"
 
-#. Label of a Int field in DocType 'Email Send Recipient'
+#. Label of the open_count (Int) field in DocType 'Email Send Recipient'
 #: letters/letters/doctype/email_send_recipient/email_send_recipient.json:49
 msgid "Open Count"
 msgstr "Nombre d'ouvertures"
@@ -307,7 +308,7 @@ msgstr "Ouvrir dans Letters Builder"
 msgid "Open in Letters builder"
 msgstr "Ouvrir dans le générateur Letters"
 
-#. Label of a Check field in DocType 'Email Send Recipient'
+#. Label of the opened (Check) field in DocType 'Email Send Recipient'
 #: letters/letters/doctype/email_send_recipient/email_send_recipient.json:36
 msgid "Opened"
 msgstr "Ouvert"
@@ -334,23 +335,24 @@ msgstr "En attente"
 msgid "Please save the notification first, then use Design with Letters."
 msgstr "Veuillez d'abord enregistrer la notification, puis utiliser Concevoir avec Letters."
 
-#. Label of a Data field in DocType 'Letter'
+#. Label of the preview_text (Data) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:33
 msgid "Preview Text"
 msgstr "Texte d'aperçu"
 
-#. Label of a Data field in DocType 'Email Send'
+#. Label of the snapshot_preview_text (Data) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:72
 msgid "Preview Text (snapshot)"
 msgstr "Texte d'aperçu (instantané)"
 
-#. Label of a Code field in DocType 'Letter'
+#. Label of the recipient_config (Code) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:94
 msgid "Recipient Config"
 msgstr "Configuration des destinataires"
 
-#. Label of a Section Break field in DocType 'Email Send'
-#. Label of a Table field in DocType 'Email Send'
+#. Label of the recipients_section (Section Break) field in DocType 'Email
+#. Send'
+#. Label of the recipients (Table) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:96
 msgid "Recipients"
 msgstr "Destinataires"
@@ -365,7 +367,7 @@ msgstr "Sélection d'audience enregistrée (groupe / liste collée / requête su
 msgid "Scheduled"
 msgstr "Planifié"
 
-#. Label of a Datetime field in DocType 'Letter'
+#. Label of the scheduled_at (Datetime) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:66
 msgid "Scheduled At"
 msgstr "Planifié à"
@@ -378,17 +380,17 @@ msgstr "L'heure planifiée doit être dans le futur."
 msgid "Select at least one letter to duplicate."
 msgstr "Sélectionnez au moins une lettre à dupliquer."
 
-#. Label of a Data field in DocType 'Email Send'
+#. Label of the send_mode (Data) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:30
 msgid "Send Mode"
 msgstr "Mode d'envoi"
 
-#. Label of a Data field in DocType 'Letter'
+#. Label of the sender_email (Data) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:43
 msgid "Sender Email"
 msgstr "E-mail de l'expéditeur"
 
-#. Label of a Data field in DocType 'Letter'
+#. Label of the sender_name (Data) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:38
 msgid "Sender Name"
 msgstr "Nom de l'expéditeur"
@@ -401,7 +403,7 @@ msgid "Sending"
 msgstr "Envoi en cours"
 
 #. Option for the 'Status' (Select) field in DocType 'Email Send'
-#. Label of a Int field in DocType 'Email Send'
+#. Label of the sent_count (Int) field in DocType 'Email Send'
 #. Option for the 'Status' (Select) field in DocType 'Email Send Recipient'
 #. Option for the 'Status' (Select) field in DocType 'Letter'
 #: letters/letters/doctype/email_send/email_send.json:22
@@ -411,14 +413,14 @@ msgstr "Envoi en cours"
 msgid "Sent"
 msgstr "Envoyé"
 
-#. Label of a Int field in DocType 'Letters Template'
+#. Label of the sort_order (Int) field in DocType 'Letters Template'
 #: letters/letters/doctype/letters_template/letters_template.json:37
 msgid "Sort Order"
 msgstr "Ordre de tri"
 
-#. Label of a Select field in DocType 'Email Send'
-#. Label of a Select field in DocType 'Email Send Recipient'
-#. Label of a Select field in DocType 'Letter'
+#. Label of the status (Select) field in DocType 'Email Send'
+#. Label of the status (Select) field in DocType 'Email Send Recipient'
+#. Label of the status (Select) field in DocType 'Letter'
 #: letters/letters/doctype/email_send/email_send.json:21
 #: letters/letters/doctype/email_send_recipient/email_send_recipient.json:20
 #: letters/letters/doctype/letter/letter.json:49
@@ -430,12 +432,12 @@ msgstr "Statut"
 msgid "Structured design tree for the visual editor"
 msgstr "Arborescence de conception structurée pour l'éditeur visuel"
 
-#. Label of a Data field in DocType 'Email Send'
+#. Label of the snapshot_subject (Data) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:66
 msgid "Subject (snapshot)"
 msgstr "Objet (instantané)"
 
-#. Label of a Data field in DocType 'Letter'
+#. Label of the subject (Data) field in DocType 'Letter'
 #: letters/letters/doctype/letter/letter.json:28
 msgid "Subject Line"
 msgstr "Objet"
@@ -495,19 +497,19 @@ msgstr "Cet envoi n'a aucun destinataire manquant — il est peut-être simpleme
 msgid "This send still has background jobs in progress — it's just slow, not stuck. Check back shortly instead of resuming."
 msgstr "Cet envoi a encore des tâches en arrière-plan en cours — il est simplement lent, pas bloqué. Revenez vérifier sous peu plutôt que de le reprendre."
 
-#. Label of a Attach Image field in DocType 'Letters Template'
+#. Label of the thumbnail (Attach Image) field in DocType 'Letters Template'
 #: letters/letters/doctype/letters_template/letters_template.json:23
 msgid "Thumbnail"
 msgstr "Miniature"
 
-#. Label of a Data field in DocType 'Letter'
-#. Label of a Data field in DocType 'Letters Template'
+#. Label of the title (Data) field in DocType 'Letter'
+#. Label of the title (Data) field in DocType 'Letters Template'
 #: letters/letters/doctype/letter/letter.json:19
 #: letters/letters/doctype/letters_template/letters_template.json:15
 msgid "Title"
 msgstr "Titre"
 
-#. Label of a Int field in DocType 'Email Send'
+#. Label of the total_recipients (Int) field in DocType 'Email Send'
 #: letters/letters/doctype/email_send/email_send.json:46
 msgid "Total Recipients"
 msgstr "Total des destinataires"
