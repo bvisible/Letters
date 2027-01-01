@@ -2,9 +2,9 @@
  * //// Neoffice — added file (no upstream equivalent).
  * The builder's page in the desk of Frappe 16, and for somebody without a right on the Notifications.
  *
- * Frappe 16 writes the title of the page it has just loaded through the page's own object
- * (views/pageview.js: `this.wrapper.page?.set_breadcrumbs([...])`). Ours had no such method: the page stopped there, the app
- * was mounted and never shown. And the list of letters asked for the Notifications of the site whoever opened it: refused,
+ * Frappe 16 writes and draws the trail of the page on screen through the page's own object
+ * (views/pageview.js: `this.wrapper.page?.set_breadcrumbs([...])`). Ours only said it has no sidebar: the page stopped there,
+ * the app was mounted and never shown. And the list of letters asked for the Notifications of the site whoever opened it: refused,
  * it opened « no access » over the page.
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -30,12 +30,19 @@ function runPageScript() {
 describe("the letter-builder page of the desk", () => {
   afterEach(() => delete window.frappe);
 
-  it("takes the title Frappe 16 gives to every page", () => {
+  it("answers all that Frappe 16 calls on the page on screen", () => {
     const { wrapper, mount } = runPageScript();
     wrapper.on_page_load(wrapper);
     expect(mount).toHaveBeenCalledOnce();
+    // views/pageview.js, once the page is loaded
     expect(() => wrapper.page?.set_breadcrumbs([{ label: "Letter Builder" }])).not.toThrow();
+    // views/container.js change_to, by frappe.breadcrumbs.update; the sidebar is settled after it
+    expect(() => wrapper.page?.render_breadcrumbs()).not.toThrow();
     expect(wrapper.page.hide_sidebar).toBe(true);
+    // views/breadcrumbs.js, when a script adds a step to the trail
+    expect(wrapper.page.get_breadcrumbs()).toEqual([{ label: "Letter Builder" }]);
+    // ui/alt_keyboard_shortcuts.js, at each press of Alt
+    expect(wrapper.page.wrapper[0]).toBe(wrapper);
   });
 });
 
