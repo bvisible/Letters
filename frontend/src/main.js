@@ -28,7 +28,10 @@ if (typeof window !== "undefined" && window.frappe && window.frappe.pages) {
   // every time this page showed, reserving a blank strip on the left that
   // just happened to be invisible before because a dark-mode style leak was
   // painting it black too).
-  page.page = { hide_sidebar: true };
+  // //// Neoffice — Frappe 16 names the page it just loaded through this same object (views/pageview.js,
+  // //// wrapper.page?.set_breadcrumbs). Without the method the page stopped there: the app was mounted and never
+  // //// shown, the screen before it stayed. This page has its own top bar, so the trail has no place to go.
+  page.page = { hide_sidebar: true, set_breadcrumbs() {} };
 
   page.on_page_load = function (wrapper) {
     // frappe-ui's request/upload layer reads window.csrf_token, but Desk only

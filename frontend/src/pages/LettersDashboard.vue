@@ -47,7 +47,9 @@
             <span class="ml-auto text-xs tabular-nums" :class="props.isDark ? 'text-ink-gray-3' : 'text-ink-gray-4'">{{ letters.length }}</span>
           </template>
         </Button>
+        <!-- //// Neoffice — only for who may read the Notifications of the site (utils/rights.js) -->
         <Button
+          v-if="readsNotifications"
           variant="ghost"
           class="w-full !justify-start px-2 py-1.5 text-sm"
           :class="viewSection === 'notifications'
@@ -511,6 +513,8 @@ import { Button, Dropdown, TextInput, Badge, dialog } from "frappe-ui";
 import LetterCard from "../components/LetterCard.vue";
 import LetterThumbnail from "../components/LetterThumbnail.vue";
 import NotificationCard from "../components/NotificationCard.vue";
+// //// Neoffice — who may not read the Notifications of the site is not offered them (utils/rights.js)
+import { mayReadNotifications } from "../utils/rights";
 
 const props = defineProps({
   isDark: { type: Boolean, default: false },
@@ -529,7 +533,9 @@ const activeStatus = ref(null);
 const sortBy = ref("modified_desc");
 const viewMode = ref("grid");
 
-const viewSection = ref(sessionStorage.getItem("letters_dashboard_section") || "letters");
+// //// Neoffice — who may not read the Notifications of the site is not offered them (utils/rights.js)
+const readsNotifications = mayReadNotifications();
+const viewSection = ref((readsNotifications && sessionStorage.getItem("letters_dashboard_section")) || "letters");
 const notifications = ref([]);
 const loadingNotifications = ref(false);
 const notifEnabledFilter = ref(null);
@@ -701,6 +707,8 @@ async function switchSection(section) {
 }
 
 async function loadNotifications() {
+  // //// Neoffice — asked without the right, the server refuses and the desk opens « no access » over the page.
+  if (!readsNotifications) return;
   loadingNotifications.value = true;
   try {
     const res = await frappe.call({ method: "letters.letters.api.notifications.get_all_notifications" });

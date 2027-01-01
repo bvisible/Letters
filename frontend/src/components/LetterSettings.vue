@@ -343,6 +343,8 @@ import { ref, computed, watch } from "vue";
 import { TextInput, Button, toast } from "frappe-ui";
 import RecipientsPicker from "./RecipientsPicker.vue";
 import NotificationsTab from "./NotificationsTab.vue";
+// //// Neoffice — who may not read the Notifications of the site is not offered them (utils/rights.js)
+import { mayReadNotifications } from "../utils/rights";
 
 const props = defineProps({
   modelValue:      { type: Boolean, default: false },
@@ -376,7 +378,8 @@ const sections = computed(() => {
     { id: "html",          label: "HTML" },
   ];
   return all.filter(s => {
-    if (s.id === "notifications") return !isSent.value;
+    // //// Neoffice — who may not read the Notifications of the site is not offered them (utils/rights.js)
+    if (s.id === "notifications") return !isSent.value && mayReadNotifications();
     if (s.id === "recipients" || s.id === "analytics") return !isNotification.value;
     return true;
   });
