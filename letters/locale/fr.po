@@ -536,3 +536,7 @@ msgstr "{0} lettre(s) dupliquée(s)."
 #: letters/letters/api/sending.py:448
 msgid "Unsubscribe"
 msgstr "Se désabonner"
+
+#: letters/i18n_anchors.py:18
+msgid "Use a visual Letter design as the email body for this notification"
+msgstr "Utiliser une mise en page Letter visuelle comme corps de l'e-mail pour cette notification"

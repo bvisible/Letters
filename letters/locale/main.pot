@@ -509,3 +509,10 @@ msgstr ""
 msgid "{0} letter(s) duplicated."
 msgstr ""
 
+#: letters/i18n_anchors.py:17
+msgid "Email Body"
+msgstr ""
+
+#: letters/i18n_anchors.py:18
+msgid "Use a visual Letter design as the email body for this notification"
+msgstr ""
